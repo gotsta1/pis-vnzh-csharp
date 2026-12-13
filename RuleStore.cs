@@ -23,10 +23,10 @@ public sealed class RuleStore
         {
             using var file = File.OpenRead(path);
             var set = JsonSerializer.Deserialize<RuleSet>(file, JsonOptions);
-            if (set?.Rules is null || set.Rules.Any(InvalidShape) ||
+            if (set?.Rules is null ||
+                set.Rules.Any(rule => rule is null || !Enum.IsDefined(rule.Point)) ||
                 set.Rules.Select(rule => rule.Point).Distinct().Count() != set.Rules.Count ||
-                !set.Rules.All(rule => new RuleSet([rule]).FindMissingFields()
-                    .All(field => !field.StartsWith($"{RoadmapLabels.Code(rule.Point)}.", StringComparison.Ordinal))))
+                set.Rules.Any(rule => RuleSet.FindMissingFields(rule).Count > 0))
             {
                 throw new InvalidDataException("Файл правил содержит некорректные данные.");
             }
@@ -66,8 +66,4 @@ public sealed class RuleStore
         }
     }
 
-    private static bool InvalidShape(Rule rule) =>
-        rule is null || !Enum.IsDefined(rule.Point) || rule.Conditions is null || rule.Variants is null ||
-        rule.Conditions.Any(condition => condition is null || !rule.GetApplicabilityFields().Contains(condition.Field)) ||
-        rule.Variants.Any(variant => variant is null || !rule.GetVariantKinds().Contains(variant.Kind));
 }

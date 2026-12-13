@@ -34,14 +34,6 @@ internal static class RoadmapLabels
         _ => throw new ArgumentOutOfRangeException(nameof(field))
     };
 
-    internal static string EventName(StartEvent startEvent) => startEvent switch
-    {
-        StartEvent.GroundsArise => "возникновение основания для обращения",
-        StartEvent.DocumentsPrepared => "подготовка комплекта документов",
-        StartEvent.PermitAnniversary => "каждая годовщина выдачи ВНЖ",
-        _ => throw new ArgumentOutOfRangeException(nameof(startEvent))
-    };
-
     internal static string FormatDeadline(RelativeDeadline deadline)
     {
         string start = deadline.StartEvent switch
