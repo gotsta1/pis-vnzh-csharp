@@ -1,0 +1,8 @@
+bin/
+obj/
+artifacts/
+.vs/
+.DS_Store
+*.user
+rules.json
+.rules-*.tmp
